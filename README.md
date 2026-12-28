@@ -66,6 +66,4 @@ The processing was done in Google Earth Engine and Python.
 
 - Surface temperature is not air temperature.
 - The Landsat thermal band sees areas of about 100 m, so it cannot tell buildings apart.
-- The land-cover maps have an overall accuracy of 74% in 2005 and 78% in 2025.
-- INSEE data describe squares, not individual people.
 - The results above cover the study area, about 39 × 22 km. The map goes further: around that area, the same calculations were redone with the same reference vegetation, and the land cover is less reliable there.
