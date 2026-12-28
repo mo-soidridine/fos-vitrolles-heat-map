@@ -1,69 +1,71 @@
-# Surface Heat Islands and Industry Between Fos-sur-Mer and Vitrolles
+# Îlots de chaleur de surface et industrie entre Fos-sur-Mer et Vitrolles
 
-Landsat and ECOSTRESS Surface Temperature, Land Cover, Morphology and Social Exposure (2005-2025)
+Température de surface Landsat et ECOSTRESS, occupation du sol, morphologie et exposition sociale (2005-2025)
 
-**[Open the interactive map](https://mo-soidridine.github.io/fos-vitrolles-heat-map/)**
+**[Ouvrir la carte interactive](https://mo-soidridine.github.io/fos-vitrolles-heat-map/)** (en anglais)
 
-## Research question
+## Problématique
 
-The area between Fos-sur-Mer, the Étang de Berre and Vitrolles has one of the largest industrial and port complexes in Europe, right next to medium-sized towns. Summers are hot and dry there.
+Entre Fos-sur-Mer, l'étang de Berre et Vitrolles se trouve l'un des plus grands ensembles industriels et portuaires d'Europe, juste à côté de villes moyennes. Les étés y sont chauds et secs.
 
-Once the effects of weather, overpass time and sensor are removed, does heavy industry heat the ground more than residential areas, in every season and over twenty years? And who lives close to this heat?
+Une fois retirés les effets de la météo, de l'heure de passage du satellite et du capteur, l'industrie lourde chauffe-t-elle le sol plus que les zones habitées, en toute saison et sur vingt ans ? Et qui vit près de cette chaleur ?
 
-Three hypotheses are tested:
+Trois hypothèses sont testées :
 
-- **H1, morphology:** industrial and port sites are warmer than residential areas at equal built-up share.
-- **H2, dynamics:** areas built up between 2005 and 2025 warm faster than areas that did not change.
-- **H3, seasonality:** the strength of the heat island changes with the season, the time of day and how buildings are used.
+- **H1, morphologie :** les sites industriels et portuaires sont plus chauds que les zones habitées à part de bâti égale.
+- **H2, évolution :** les zones construites entre 2005 et 2025 se réchauffent plus vite que celles qui n'ont pas changé.
+- **H3, saisons :** l'intensité de l'îlot de chaleur change avec la saison, l'heure de la journée et l'usage des bâtiments.
 
-## Data
+## Données
 
-| Theme | Dataset | Period |
+| Thème | Source | Période |
 |---|---|---|
-| Surface temperature, day | Landsat 5, 7, 8 and 9, Collection 2 Level 2 | summers 2005-2025, all seasons 2013-2025 |
-| Surface temperature, night | ECOSTRESS L2T LSTE v002 | summers 2019-2025 |
-| Land cover | Random Forest classification, 30 m, checked against CORINE Land Cover | 2005 and 2025 |
-| Morphology | Local climate zones, GHSL built-up share and height | 2018-2020 |
-| Weather at overpass | ERA5-Land | 2005-2025 |
-| Income | INSEE Filosofi, 200 m squares | 2019 |
-| CO₂ emissions | IREP register | 2013-2024 |
-| Industrial sites | Classified installations, Géorisques | 2026 |
-| Buildings (map only) | IGN BD TOPO | 2026 |
+| Température de surface, jour | Landsat 5, 7, 8 et 9, Collection 2 niveau 2 | étés 2005-2025, toutes saisons 2013-2025 |
+| Température de surface, nuit | ECOSTRESS L2T LSTE v002 | étés 2019-2025 |
+| Occupation du sol | Classification Random Forest à 30 m, contrôlée avec CORINE Land Cover | 2005 et 2025 |
+| Morphologie | Zones climatiques locales, part de bâti et hauteur (GHSL) | 2018-2020 |
+| Météo au moment du passage | ERA5-Land | 2005-2025 |
+| Niveau de vie | INSEE Filosofi, carreaux de 200 m | 2019 |
+| Émissions de CO₂ | Registre IREP | 2013-2024 |
+| Sites industriels | Installations classées, Géorisques | 2026 |
+| Bâtiments (carte seulement) | BD TOPO de l'IGN | 2026 |
 
-## Method
+## Méthodologie
 
-1. **Cleaning.** Clouds, shadows and pixels with an uncertainty above 5 K are removed. An image is kept only if at least half of the land and half of the reference vegetation are visible.
-2. **Comparison within each image.** Raw temperatures from different days cannot be compared. Each pixel is compared with the natural vegetation that stayed stable between 2005 and 2025, in the same image:
+1. **Nettoyage.** Les nuages, les ombres et les pixels dont l'incertitude dépasse 5 K sont retirés. Une image n'est gardée que si au moins la moitié des terres et la moitié de la végétation de référence sont visibles.
+2. **Comparaison dans chaque image.** Les températures brutes de deux jours différents ne se comparent pas directement. Chaque pixel est donc comparé à la végétation naturelle restée stable entre 2005 et 2025, dans la même image :
 
-   `gap = temperature − median temperature of stable natural vegetation`
+   `écart = température − température médiane de la végétation naturelle stable`
 
-   A gap of +3 °C means that the ground is 3 °C warmer than vegetation on that day.
-3. **Common grid.** Temperatures are put on a 100 m grid (UTM 31N), then compared by land-cover class, built-up share and local climate zone.
-4. **Change over time.** Summers 2005-2009 are compared with summers 2021-2025. The effect of land conversions is measured by difference in differences.
-5. **Seasons.** Cells with the same behaviour over the year are grouped into five types with k-means.
-6. **People and industry.** The heat gap is averaged by income fifth, weighted by the number of residents, and within 500 m of each CO₂ emitter.
-7. **Spatial models.** Regressions on 500 m cells test which variables explain the heat, taking neighbouring cells into account.
+   Un écart de +3 °C veut dire que le sol est 3 °C plus chaud que la végétation ce jour-là.
+3. **Grille commune.** Les températures sont ramenées sur une grille de 100 m (UTM 31N), puis comparées par classe d'occupation du sol, par part de bâti et par zone climatique locale.
+4. **Évolution.** Les étés 2005-2009 sont comparés aux étés 2021-2025. L'effet des changements d'occupation du sol est mesuré par double différence.
+5. **Saisons.** Les cellules qui se comportent de la même façon au cours de l'année sont regroupées en cinq types par k-means.
+6. **Habitants et industrie.** L'écart de température est calculé par cinquième de niveau de vie, en tenant compte du nombre d'habitants, et dans un rayon de 500 m autour de chaque émetteur de CO₂.
+7. **Modèles spatiaux.** Des régressions sur des cellules de 500 m cherchent quelles variables expliquent la chaleur, en tenant compte des cellules voisines.
 
-The processing was done in Google Earth Engine and Python.
+Les traitements ont été faits avec Google Earth Engine et Python.
 
-## Results
+## Résultats
 
-**Industry is the hottest surface (H1 confirmed).** In summer, industrial ground is 5.2 °C warmer than vegetation, against 2.1 °C for residential areas. The gap is still there at equal built-up share.
+**L'industrie est la surface la plus chaude (H1 confirmée).** En été, le sol des sites industriels est 5,2 °C plus chaud que la végétation, contre 2,1 °C pour les zones habitées. L'écart entre les deux existe aussi à part de bâti égale.
 
-**The gap between industry and housing has hardly changed.** In cells that kept the same class, industry went from +4.4 to +5.3 °C between 2005-2009 and 2021-2025, and residential areas from +1.6 to +2.6 °C. Half of the raw rise of 3.8 °C measured on vegetation between the two periods comes from the weather on the selected days.
+**L'écart entre industrie et habitat n'a presque pas changé.** Dans les cellules restées dans la même classe, l'industrie passe de +4,4 à +5,3 °C entre 2005-2009 et 2021-2025, et l'habitat de +1,6 à +2,6 °C. La moitié de la hausse brute de 3,8 °C mesurée sur la végétation entre les deux périodes vient de la météo des jours retenus.
 
-**Building on land adds about 1 to 2 °C (H2 only partly supported).** The effect is clear on small areas only, because the classification often confuses industry, bare soil and housing.
+**Construire sur un terrain ajoute environ 1 à 2 °C (H2 en partie confirmée).** L'effet n'est net que sur de petites surfaces, car la classification confond souvent l'industrie, le sol nu et l'habitat.
 
-**Industry stays warm all year (H3 confirmed).** In winter it is still 1.2 °C warmer than vegetation, while the daytime heat island of residential areas disappears.
+**L'industrie reste chaude toute l'année (H3 confirmée).** En hiver, elle est encore 1,2 °C plus chaude que la végétation, alors que l'îlot de chaleur des zones habitées disparaît en journée.
 
-**At night the gaps shrink.** Industry leads housing by only 0.5 °C, and old town centres are as warm as heavy industry.
+**La nuit, les écarts se réduisent.** L'industrie ne dépasse plus l'habitat que de 0,5 °C, et les centres anciens sont aussi chauds que l'industrie lourde.
 
-**The poorest residents live on the hottest ground.** The poorest fifth lives on ground 3.0 °C warmer than vegetation, against 1.8 °C for the wealthiest fifth. At night the difference between them is 0.7 °C.
+**Les habitants les plus modestes vivent sur les sols les plus chauds.** Le cinquième le plus modeste vit sur un sol 3,0 °C plus chaud que la végétation, contre 1,8 °C pour le cinquième le plus aisé. La nuit, la différence entre eux est de 0,7 °C.
 
-**CO₂ emissions do not tell where the ground is hottest.** Over 28 sites, there is no link between the amount emitted and the ground temperature. Vegetation explains the pattern best.
+**Les émissions de CO₂ n'indiquent pas où le sol est le plus chaud.** Sur 28 sites, il n'y a pas de lien entre la quantité émise et la température du sol. C'est la végétation qui explique le mieux la répartition de la chaleur.
 
-## Limits
+## Limites
 
-- Surface temperature is not air temperature.
-- The Landsat thermal band sees areas of about 100 m, so it cannot tell buildings apart.
-- The results above cover the study area, about 39 × 22 km. The map goes further: around that area, the same calculations were redone with the same reference vegetation, and the land cover is less reliable there.
+- La température du sol n'est pas celle de l'air.
+- Le capteur thermique de Landsat voit des surfaces d'environ 100 m : il ne distingue pas les bâtiments un par un.
+- Les cartes d'occupation du sol ont une précision globale de 74 % en 2005 et de 78 % en 2025.
+- Les données de l'INSEE décrivent des carreaux, pas des personnes.
+- Ces résultats portent sur la zone d'étude, d'environ 39 km sur 22. La carte va plus loin : autour de cette zone, les mêmes calculs ont été refaits avec la même végétation de référence, et l'occupation du sol y est moins sûre.
