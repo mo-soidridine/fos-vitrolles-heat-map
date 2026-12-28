@@ -66,6 +66,4 @@ Les traitements ont été faits avec Google Earth Engine et Python.
 
 - La température du sol n'est pas celle de l'air.
 - Le capteur thermique de Landsat voit des surfaces d'environ 100 m : il ne distingue pas les bâtiments un par un.
-- Les cartes d'occupation du sol ont une précision globale de 74 % en 2005 et de 78 % en 2025.
-- Les données de l'INSEE décrivent des carreaux, pas des personnes.
 - Ces résultats portent sur la zone d'étude, d'environ 39 km sur 22. La carte va plus loin : autour de cette zone, les mêmes calculs ont été refaits avec la même végétation de référence, et l'occupation du sol y est moins sûre.
